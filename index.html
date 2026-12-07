@@ -205,6 +205,18 @@ button.pill:active{transform:scale(.97)}
 .swb{position:relative;margin:0 auto 18px;max-width:900px;container-type:inline-size}
 .swb img{display:block;width:100%;height:auto;border-radius:18px;background:#fff}
 .swb figcaption{margin-top:16px;text-align:center;white-space:nowrap;font-family:"RGHead",Montserrat,Helvetica,Arial,sans-serif;font-weight:300;font-size:1.1rem;font-size:min(4.8cqw,2rem);letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;line-height:1.4;color:var(--ink)}
+
+.langbtn{background:transparent;color:var(--ink);border:1px solid var(--line);padding:7px 14px;margin-inline-end:8px;font-weight:600}
+@media(max-width:480px){header{padding-inline:4vw}.logo{font-size:1.05rem;white-space:nowrap}.ig{margin-inline-end:6px;font-size:.8rem}.cartbtn{padding:6px 10px;font-size:.82rem;white-space:nowrap}.langbtn{padding:5px 9px;margin-inline-end:5px;font-size:.82rem}}
+.art:not(.pol),i[lang=ar],small[lang=ar],.dep .ar{display:none!important}
+html:not([lang=ar]) [data-l=ar],html[lang=ar] [data-l=en]{display:none}
+html[lang=ar] body,html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] button,html[lang=ar] select,html[lang=ar] input,html[lang=ar] textarea{font-family:Cairo,Tahoma,sans-serif}
+html[lang=ar] .logo{font-family:"DM Serif Display",Georgia,serif}
+html[lang=ar] *{letter-spacing:0!important;text-transform:none!important}
+html[lang=ar] .swb figcaption{font-family:Cairo,Tahoma,sans-serif;font-weight:600;font-size:min(6cqw,2rem);padding-left:0}
+html[dir=rtl] .topbar{direction:ltr}
+html[dir=rtl] .mqt span{direction:rtl;unicode-bidi:isolate}
+html[dir=rtl] input[type=tel]{direction:ltr;text-align:right}
 </style>
 </head>
 <body>
@@ -212,6 +224,7 @@ button.pill:active{transform:scale(.97)}
 <header>
   <div class="logo">Ru<span>Glow</span> Cosmetics</div>
   <a class="ig" href="https://www.instagram.com/ruglow_cosmetics/" target="_blank" rel="noopener noreferrer">Instagram</a>
+  <button class="cartbtn langbtn" id="lang" type="button" translate="no" aria-label="التبديل إلى العربية">العربية</button>
   <button class="cartbtn" id="open">Cart (<span id="cnt">0</span>)</button>
 </header>
 
@@ -244,12 +257,20 @@ button.pill:active{transform:scale(.97)}
 </section>
 </main>
 
-<section class="pol art" id="policies" dir="rtl" lang="ar">
+<div id="policies">
+<section class="pol" data-l="en" dir="ltr" lang="en">
+  <h2>Policies</h2>
+  <div class="pi"><b>Exchange &amp; Returns</b><p>To protect our customers' safety and ensure quality and public hygiene, opened or used products cannot be exchanged or returned. If a product arrives damaged or different from your order, we will replace it at no extra charge, provided you notify us within 3 days of receiving it and send photos or a video showing the product and its packaging.</p></div>
+  <div class="pi"><b>Inspection before receiving</b><p>Inspection before receiving (opening the order before accepting it) is not available. If there is a mistake on our side or an item is missing from your order, we will take care of it, provided you notify us within 3 days of receiving it.</p></div>
+  <div class="pi"><b>Delivery</b><p>Orders are delivered within 5 to 7 days from the date we receive your transfer screenshot. These times are estimates and may be slightly delayed during holidays and busy seasons. Please make sure your address and phone numbers are correct, as the shipping courier will contact you.</p></div>
+</section>
+<section class="pol art" data-l="ar" dir="rtl" lang="ar">
   <h2>السياسات</h2>
   <div class="pi"><b>الاستبدال والاسترجاع</b><p>حرصاً على سلامة العملاء وضماناً للجودة والصحة العامة، لا يُقبل استبدال أو استرجاع المنتجات المفتوحة أو المستخدمة. وفي حال وصول المنتج تالفاً أو مخالفاً للطلب، يتم استبداله دون أي رسوم إضافية، شريطة إبلاغنا خلال ٣ أيام من تاريخ الاستلام وإرسال صور أو مقطع فيديو يوضح المنتج وعبوته.</p></div>
   <div class="pi"><b>المعاينة</b><p>لا تتوفر خدمة المعاينة قبل الاستلام (فتح الطلب قبل تسلّمه). وفي حال وجود خطأ من جانبنا أو نقص في محتويات الطلب، نلتزم بمعالجته، شريطة إبلاغنا خلال ٣ أيام من تاريخ الاستلام.</p></div>
   <div class="pi"><b>التوصيل</b><p>يتم توصيل الطلبات خلال مدة من ٥ إلى ٧ أيام من تاريخ استلام صورة التحويل. والمواعيد المذكورة تقديرية، وقد تتأخر قليلاً خلال الأعياد والمواسم. يُرجى التأكد من صحة العنوان وأرقام الهاتف المسجلة، حيث سيتواصل معكم مندوب الشحن.</p></div>
 </section>
+</div>
 
 <footer>© RuGlow Cosmetics — For orders and questions, message us on <a href="https://wa.me/201039129233" target="_blank" rel="noopener noreferrer">WhatsApp</a> or <a href="https://www.instagram.com/ruglow_cosmetics/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="#policies">Policies / السياسات</a></footer>
 
@@ -510,6 +531,106 @@ function custOk(){var bad=[],ph=/^(\+?20|0)1[0125]\d{8}$/;
   if(tick()!==false){var iv=setInterval(function(){if(tick()===false)clearInterval(iv)},1000)}})();
 draw("all");
 render();
+</script>
+<script id="i18n">
+(function(){
+var LS="ruglow_lang",lang="en",de=document.documentElement;
+try{lang=localStorage.getItem(LS)==="ar"?"ar":"en"}catch(e){}
+var D={
+"CHRISTMAS SALES":"عروض الكريسماس","Christmas Sales":"عروض الكريسماس","Instagram":"إنستجرام","WhatsApp":"واتساب",
+"Cart (":"السلة (","Glow in Every Shade":"لمعتك في كل درجة","🎄 Christmas Sales ›":"🎄 عروض الكريسماس ‹","Shop now":"تسوّقي دلوقتي",
+"Days":"يوم","Hours":"ساعة","Min":"دقيقة","Sec":"ثانية","Christmas Sales has ended":"انتهت عروض الكريسماس",
+"Our products":"منتجاتنا","All prices are in Egyptian pounds (EGP).":"كل الأسعار بالجنيه المصري.",
+"All":"الكل","Offers":"العروض","New arrivals":"وصل حديثًا","Best sellers":"الأكثر مبيعًا","Lip glosses":"ليب جلوس","Creamy blushers":"بلاشر كريمي",
+"Powder blush":"بلاشر بودر","Loose powder":"لوس باودر","Highlighters":"هايلايتر","Lip balm":"ليب بالم","Lip lifter":"ليب ليفتر",
+"New":"جديد","Best seller":"الأكثر مبيعًا","Offer":"عرض","Out of stock":"نفدت الكمية","Add to cart":"أضيفي للسلة","Choose your shades":"اختاري درجاتك",
+"Lip gloss":"ليب جلوس","Creamy blusher":"بلاشر كريمي","Loose powder or powder blush":"لوس باودر أو بلاشر بودر",
+"Add set to cart":"أضيفي الست للسلة","Cancel":"إلغاء","Your cart":"سلة المشتريات","Close":"إغلاق",
+"Your cart is empty. Add a product from the list.":"السلة فاضية. ضيفي منتج من القايمة.",
+"Your cart is empty. Add a product first.":"السلة فاضية. ضيفي منتج الأول.",
+"Your details":"بياناتك","Name":"الاسم","Governorate":"المحافظة","Area, address & building no.":"المنطقة والعنوان ورقم البرج أو العمارة",
+"Subtotal":"المنتجات","Shipping":"الشحن","Total":"الإجمالي","Choose governorate":"اختاري المحافظة","You got free shipping!":"مبروك، الشحن مجاني!",
+"Transfer the deposit to one of the accounts":"حوّل الديبوزيت على أحد الحسابين","InstaPay (bank account)":"إنستا باي (حساب بنكي)",
+"Vodafone Cash (wallet)":"فودافون كاش (محفظة)","Copy":"نسخ","Copied":"تم النسخ",
+"Tap the green button to send your order and attach the transfer screenshot":"دوس على الزرار الأخضر وابعت الأوردر وارفق صورة التحويل",
+"Send order & screenshot":"ابعت الأوردر وصورة التحويل","Remaining, paid when your order arrives:":"الباقي بيتدفع لما الأوردر يوصل:",
+"Order on WhatsApp":"اطلبي على واتساب","Opening WhatsApp. Please send the deposit transfer screenshot there.":"بنفتح واتساب. من فضلك ابعتي صورة تحويل الديبوزيت هناك.",
+"Music on":"الموسيقى شغالة","Music off":"الموسيقى مقفولة","Tap for music":"اضغطي للموسيقى",
+"© RuGlow Cosmetics — For orders and questions, message us on":"© RuGlow Cosmetics — للطلب والاستفسار راسلنا على","or":"أو",
+"Cherry Red Lip Gloss":"ليب جلوس أحمر كرزي","Gummy Lip Gloss":"ليب جلوس جامي","Espresso Lip Gloss":"ليب جلوس إسبريسو","Milky Lip Gloss":"ليب جلوس ميلكي",
+"Dusty Rose Lip Gloss":"ليب جلوس داستي روز","Creamy Lip Gloss":"ليب جلوس كريمي","Brownie Lip Gloss":"ليب جلوس براوني","Latte Lip Gloss":"ليب جلوس لاتيه",
+"Strawberry Milk Creamy Blusher":"بلاشر كريمي ستروبيري ميلك","Bubblegum Creamy Blusher":"بلاشر كريمي بابل جام","Silky Creamy Blusher":"بلاشر كريمي سيلكي",
+"Hazelnut Creamy Blusher":"بلاشر كريمي هازلنت","Ruby Creamy Blusher":"بلاشر كريمي روبي","Pinky Creamy Blusher":"بلاشر كريمي بينكي",
+"Powder Blush":"بلاشر بودر","Pink Loose Powder":"لوس باودر بينك","Plumping Lip Balm":"ليب بالم بلامبينج","Liplifter Gel":"ليب ليفتر جل",
+"Juicy, glossy red":"أحمر لامع وعصيري","Deep raspberry shine":"لمعة توت غامقة","Rich deep brown":"بني غامق غني","Sheer, milky pink":"وردي لبني شفاف",
+"Muted rosy brown":"بني وردي هادي","Nude pink-beige":"نيود وردي بيج","Warm caramel brown":"بني كراميل دافي","Terracotta nude":"نيود تيراكوتا",
+"Soft, milky pink":"وردي لبني ناعم","Vivid pink-purple pop":"بمبي بنفسجي زاهي","Dusty mauve rose":"وردي موف هادي","Warm nude-brown flush":"لمسة نيود بني دافية",
+"Bold red-coral flush":"لمسة أحمر مرجاني جريئة","Bright, rosy pink":"وردي مشرق","Soft, buildable powder color":"لون بودر ناعم وقابل للتدريج",
+"Soft, silky setting powder":"باودر تثبيت ناعم وحريري","Pink shimmer glow":"لمعة بمبي شيمر","Pearly lilac glow":"لمعة ليلك لؤلؤية",
+"Golden bronze glow":"لمعة برونزية ذهبية","Soft champagne glow":"لمعة شامبين ناعمة","Balms your lips naturally":"يعتني بشفايفك بشكل طبيعي",
+"Glossy pink shimmer gel":"جل بمبي لامع بشيمر"
+};
+var TP={
+"# Full-size for # EGP":"{1} قطع حجم كامل بـ {2} جنيه",
+"# Full-size Tubes + Powder for # EGP":"عبوتين حجم كامل + باودر بـ {2} جنيه",
+"# Mini-size (# ml) for # EGP":"{1} ميني ({2} مل) بـ {3} جنيه",
+"Mini Set, # tubes (# ml) for # EGP":"ميني ست {1} عبوات ({2} مل) بـ {3} جنيه",
+"Free shipping over # EGP":"شحن مجاني فوق {1} جنيه",
+"Delivery across Egypt from # EGP":"توصيل لكل محافظات مصر من {1} جنيه",
+"Free shipping on orders of # EGP or more":"شحن مجاني للأوردر {1} جنيه أو أكتر",
+"Free shipping on orders of # EGP or more ·":"شحن مجاني للأوردر {1} جنيه أو أكتر",
+"#% deposit, the rest on delivery":"ديبوزيت {1}% والباقي عند الاستلام",
+"🚚 Delivery in #–# days after we receive your transfer screenshot":"🚚 التوصيل من {1} لـ {2} أيام من استلام صورة التحويل",
+"🚚 Your order arrives in #–# days after we receive your transfer screenshot.":"🚚 هيوصلك طلبك من {1} لـ {2} أيام من وقت ما نستلم صورة التحويل.",
+"Ends Dec #":"ينتهي {1} ديسمبر",
+"Alexandria # · Upper Egypt (الصعيد), Fayoum, Red Sea & Sinai # · Other governorates # EGP":"الإسكندرية {1} · الصعيد والفيوم والبحر الأحمر وسيناء {2} · باقي المحافظات {3} جنيه",
+"Mobile #":"رقم الموبايل {1}","Mobile # (optional)":"رقم الموبايل {1} (اختياري)","Item #":"القطعة {1}",
+"Deposit (#%):":"الديبوزيت ({1}%):","Add # EGP more for free shipping":"ضيفي {1} جنيه عشان الشحن يبقى مجاني",
+"# EGP":"{1} جنيه","Full # ml":"حجم كامل {1} مل","Mini # ml":"ميني {1} مل","Highlighter #":"هايلايتر {1}",
+"# Full-size Set":"{1} قطع حجم كامل","# Full-size Tubes + Powder":"عبوتين حجم كامل + باودر",
+"# Mini-size Set (# ml)":"ست {1} ميني ({2} مل)","Mini Set, # Tubes (# ml)":"ميني ست، {1} عبوات ({2} مل)",
+"Any #: lip glosses or creamy blushers (# ml), Liplifter Gel, highlighters or lip balm.":"أي {1}: ليب جلوس أو بلاشر كريمي ({2} مل) أو ليب ليفتر جل أو هايلايتر أو ليب بالم.",
+"Any #: lip glosses or creamy blushers (# ml), Liplifter Gel, highlighters or lip balm, plus # loose powder or powder blush.":"أي {1}: ليب جلوس أو بلاشر كريمي ({2} مل) أو ليب ليفتر جل أو هايلايتر أو ليب بالم، بالإضافة إلى {3} لوس باودر أو بلاشر بودر.",
+"Any # mini lip glosses or creamy blushers (# ml each).":"أي {1} ميني ليب جلوس أو بلاشر كريمي ({2} مل للواحدة).",
+"Any # mini creamy blushers and lip glosses (# ml each).":"أي {1} ميني بلاشر كريمي وليب جلوس ({2} مل للواحدة)."
+};
+var EF={
+"Alexandria # · Upper Egypt (الصعيد), Fayoum, Red Sea & Sinai # · Other governorates # EGP":"Alexandria {1} · Upper Egypt, Fayoum, Red Sea & Sinai {2} · Other governorates {3} EGP",
+"Free shipping on orders of # EGP or more ·":"Free shipping on orders of {1} EGP or more"
+};
+var MIX=/^([^؀-ۿ]*?)\s+[\/-]\s+([؀-ۿ][\s\S]*)$/,NUM=/\d+(?:\.\d+)?/g;
+function fill(v,n){var i=0;return v.replace(/\{(\d+)\}|#/g,function(m,k){return k?n[k-1]:n[i++]})}
+function has(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
+function ar(s){var m=s.match(MIX);if(m)return m[2];
+  if(has(D,s))return D[s];
+  var n=s.match(NUM)||[],k=s.replace(NUM,"#");
+  if(has(TP,k))return fill(TP[k],n);
+  if(m=s.match(/^(.*) \((\d+)\/(\d+)\)$/))return ar(m[1])+" ("+m[2]+"/"+m[3]+")";
+  if(m=s.match(/^(.*) \((\d[\d,]*) EGP\)$/))return ar(m[1])+" ("+m[2]+" جنيه)";
+  var d=[" - ",", "];
+  for(var i=0;i<d.length;i++){if(s.indexOf(d[i])>0){var ch=false,o=s.split(d[i]).map(function(p){var t=ar(p);if(t!==p)ch=true;return t});if(ch)return o.join(d[i]===", "?"، ":d[i])}}
+  return s.replace(/(\d[\d,]*) EGP/g,"$1 جنيه")}
+function en(s){var m=s.match(MIX);if(m)return m[1];
+  var n=s.match(NUM)||[],k=s.replace(NUM,"#");
+  return has(EF,k)?fill(EF[k],n):s}
+function conv(o){var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(o);if(!m[2])return o;return m[1]+(lang==="ar"?ar(m[2]):en(m[2]))+m[3]}
+var M=new WeakMap(),AT=["aria-label","placeholder","alt","title","label"];
+function proc(t){var p=t.parentNode;if(!p)return;var g=p.nodeName;if(g==="SCRIPT"||g==="STYLE"||g==="TEXTAREA")return;
+  var v=t.nodeValue,r=M.get(t),o=(r&&v===r.c)?r.o:v;if(!/\S/.test(o))return;
+  if(g==="OPTION"&&!p.hasAttribute("value"))p.setAttribute("value",o.trim());
+  var c=conv(o);M.set(t,{o:o,c:c});if(c!==v)t.nodeValue=c}
+function pa(e){AT.forEach(function(a){if(!e.hasAttribute(a))return;var v=e.getAttribute(a),r=e.__t&&e.__t[a],o=(r&&v===r.c)?r.o:v,c=conv(o);
+  (e.__t=e.__t||{})[a]={o:o,c:c};if(c!==v)e.setAttribute(a,c)})}
+function walk(root){if(root.nodeType===3){proc(root);return}if(root.nodeType!==1)return;
+  var w=document.createTreeWalker(root,5),n=root;pa(root);while((n=w.nextNode())){if(n.nodeType===3)proc(n);else pa(n)}}
+var ob=new MutationObserver(function(ms){ob.disconnect();
+  ms.forEach(function(m){if(m.type==="childList")[].forEach.call(m.addedNodes,walk);else if(m.type==="characterData")proc(m.target);else pa(m.target)});start()});
+function start(){ob.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT})}
+function apply(){de.lang=lang;de.dir=lang==="ar"?"rtl":"ltr";ob.disconnect();walk(document.body);start();
+  var b=document.getElementById("lang");if(b){b.textContent=lang==="ar"?"English":"العربية";b.setAttribute("aria-label",lang==="ar"?"Switch to English":"التبديل إلى العربية")}}
+document.getElementById("lang").addEventListener("click",function(){lang=lang==="ar"?"en":"ar";try{localStorage.setItem(LS,lang)}catch(e){}apply()});
+apply();
+})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "55d2635e3a9648fda7daa72cfd83683d"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
