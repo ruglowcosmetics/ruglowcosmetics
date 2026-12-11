@@ -217,6 +217,7 @@ html[lang=ar] .swb figcaption{font-family:Cairo,Tahoma,sans-serif;font-weight:60
 html[dir=rtl] .topbar{direction:ltr}
 html[dir=rtl] .mqt span{direction:rtl;unicode-bidi:isolate}
 html[dir=rtl] input[type=tel]{direction:ltr;text-align:right}
+.mbox select[aria-invalid="true"]{border-color:#d63d6a;box-shadow:0 0 0 2px rgba(214,61,106,.25)}
 </style>
 </head>
 <body>
@@ -247,7 +248,7 @@ html[dir=rtl] input[type=tel]{direction:ltr;text-align:right}
   </div>
 </section>
 
-<div class="promise"><span>Delivery across Egypt from 65 EGP</span><span>Free shipping on orders of 1000 EGP or more<br><span class="art" lang="ar" dir="rtl">شحن مجاني للأوردر ١٠٠٠ جنيه أو أكتر</span></span><span>50% deposit, the rest on delivery</span><span>🚚 Delivery in 5–7 days after we receive your transfer screenshot<br><span class="art" lang="ar" dir="rtl">التوصيل من ٥ لـ ٧ أيام من استلام صورة التحويل</span></span></div>
+<div class="promise"><span>Delivery across Egypt from 70 EGP</span><span>Free shipping on orders of 1000 EGP or more<br><span class="art" lang="ar" dir="rtl">شحن مجاني للأوردر ١٠٠٠ جنيه أو أكتر</span></span><span>50% deposit, the rest on delivery</span><span>🚚 Delivery in 5–7 days after we receive your transfer screenshot<br><span class="art" lang="ar" dir="rtl">التوصيل من ٥ لـ ٧ أيام من استلام صورة التحويل</span></span></div>
 
 <section class="shop" id="shop">
   <h2>Our products</h2>
@@ -278,7 +279,7 @@ html[dir=rtl] input[type=tel]{direction:ltr;text-align:right}
 <button id="music" class="music" aria-pressed="false" aria-label="Christmas music on or off">🎵 <span id="mtx">Music off</span></button>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Swatch photo" hidden><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption><button id="lbp" class="lbn" style="left:-10px" aria-label="Previous photo" hidden>‹</button><button id="lbn" class="lbn" style="right:-10px" aria-label="Next photo" hidden>›</button><button id="lbx" aria-label="Close">×</button></figure></div>
 
-<div id="bm" class="modal" role="dialog" aria-modal="true" aria-label="Build your set" hidden><div class="mbox"><h3 id="bmt"></h3><p id="bmd" class="sub" style="margin:0"></p><div id="bms" style="display:flex;flex-direction:column;gap:10px"></div><button class="cta" id="bma" style="background:var(--accent)">Add set to cart</button><button class="cartbtn" id="bmx" style="background:none;color:var(--ink);border:1px solid var(--line)">Cancel</button></div></div>
+<div id="bm" class="modal" role="dialog" aria-modal="true" aria-label="Build your set" hidden><div class="mbox"><h3 id="bmt"></h3><p id="bmd" class="sub" style="margin:0"></p><div id="bms" style="display:flex;flex-direction:column;gap:10px"></div><div id="bme" class="cerr" role="alert"></div><button class="cta" id="bma" style="background:var(--accent)">Add set to cart</button><button class="cartbtn" id="bmx" style="background:none;color:var(--ink);border:1px solid var(--line)">Cancel</button></div></div>
 
 <aside id="drawer" aria-label="Shopping cart">
   <div style="display:flex;justify-content:space-between;align-items:center"><h2>Your cart</h2><button class="cartbtn" id="close">Close</button></div>
@@ -295,7 +296,7 @@ html[dir=rtl] input[type=tel]{direction:ltr;text-align:right}
   </div>
   <div class="srow"><span>Subtotal <i lang="ar" dir="rtl">المنتجات</i></span><span id="sub">0 EGP</span></div>
   <div class="srow"><span>Shipping <i lang="ar" dir="rtl">الشحن</i></span><span id="ship">Choose governorate</span></div>
-  <small class="shipnote">Alexandria 65 · Upper Egypt (الصعيد), Fayoum, Red Sea &amp; Sinai 120 · Other governorates 90 EGP</small>
+  <small class="shipnote">Alexandria 70 · Upper Egypt (الصعيد), Fayoum, Red Sea &amp; Sinai 130 · Other governorates 90 EGP</small>
   <small class="shipnote fsn">Free shipping on orders of 1000 EGP or more · <span class="art" lang="ar" dir="rtl">شحن مجاني للأوردر ١٠٠٠ جنيه أو أكتر</span></small>
   <small class="shipnote dlv">🚚 Your order arrives in 5–7 days after we receive your transfer screenshot.<br><span class="art" lang="ar" dir="rtl">هيوصلك طلبك من ٥ لـ ٧ أيام من وقت ما نستلم صورة التحويل</span></small>
   <div class="total"><span>Total <i lang="ar" dir="rtl">الإجمالي</i></span><span id="tot">0 EGP</span></div>
@@ -414,7 +415,8 @@ var B=[
 {id:"s2",n:"4 Mini-size Set (2.5 ml)",p:150,o:240,w:1,sz:"Mini",d:"Any 4 mini lip glosses or creamy blushers (2.5 ml each).",s:["any","any","any","any"]}];
 var bun=[];try{var bq=localStorage.getItem("ruglow_bun");if(bq)bun=JSON.parse(bq)||[]}catch(e){bun=[]}
 var cur=null;
-function opts(t){var g=P.filter(function(x){return x.c==="gloss"&&!x.mini&&!x.oos}),b=P.filter(function(x){return x.c==="blush"&&!x.mini&&!x.oos});
+function opts(t){return '<option value="" selected disabled>Choose a shade</option>'+opts0(t)}
+function opts0(t){var g=P.filter(function(x){return x.c==="gloss"&&!x.mini&&!x.oos}),b=P.filter(function(x){return x.c==="blush"&&!x.mini&&!x.oos});
   function o(a){return a.map(function(x){return "<option>"+x.n+"</option>"}).join("")}
   if(t==="gloss")return o(g);if(t==="blush")return o(b);
   if(t==="hl")return o(P.filter(function(x){return x.c==="highlighter"&&!x.oos}));if(t==="miniloose")return o(P.filter(function(x){return x.mp&&!x.oos}));
@@ -449,7 +451,12 @@ document.addEventListener("click",function(e){var b=e.target.closest("button");i
   if(b.dataset.b)openB(b.dataset.b);
   if(b.dataset.rb!==undefined){bun.splice(+b.dataset.rb,1);render()}
   if(b.id==="bmx")document.getElementById("bm").hidden=true});
-document.getElementById("bma").onclick=function(){var v=[].map.call(document.querySelectorAll("#bms select"),function(x){return x.value});
+document.getElementById("bms").addEventListener("change",function(e){if(e.target&&e.target.removeAttribute)e.target.removeAttribute("aria-invalid");document.getElementById("bme").textContent=""});
+document.getElementById("bma").onclick=function(){var sels=[].slice.call(document.querySelectorAll("#bms select")),bad=sels.filter(function(x){return !x.value});
+  sels.forEach(function(x){x.setAttribute("aria-invalid",x.value?"false":"true")});
+  if(bad.length){document.getElementById("bme").textContent="Please choose a shade for every item";bad[0].focus();return}
+  document.getElementById("bme").textContent="";
+  var v=sels.map(function(x){return x.value});
   bun.push({n:cur.n,p:cur.p,sz:cur.sz,it:v});document.getElementById("bm").hidden=true;render();document.getElementById("drawer").classList.add("open")};
 function save(){try{localStorage.setItem("ruglow_cart",JSON.stringify(cart));localStorage.setItem("ruglow_bun",JSON.stringify(bun))}catch(e){}}
 function render(){var c=0,t=0,h="";
@@ -511,7 +518,7 @@ var rm=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matc
 (function(){var dr=document.getElementById("drawer");new MutationObserver(function(){document.body.style.overflow=dr.classList.contains("open")?"hidden":""}).observe(dr,{attributes:true,attributeFilter:["class"]})})();
 function depOf(x){return Math.round(x/10)*5}
 var UPPER=["Fayoum","Beni Suef","Minya","Assiut","Sohag","Qena","Luxor","Aswan","New Valley","Red Sea","South Sinai","North Sinai"];
-function shipFee(){var g=(document.getElementById("cg").value||"").split(" - ")[0];if(!g)return null;if(g==="Alexandria")return 65;return UPPER.indexOf(g)>-1?120:90}
+function shipFee(){var g=(document.getElementById("cg").value||"").split(" - ")[0];if(!g)return null;if(g==="Alexandria")return 70;return UPPER.indexOf(g)>-1?130:90}
 function dg(i){return document.getElementById(i)}
 function norm(v){return String(v||"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[^\d+]/g,"")}
 function custText(){var m2=norm(dg("cm2").value);return "Customer details:\nName: "+dg("cn").value.trim()+"\nMobile 1: "+norm(dg("cm1").value)+(m2?"\nMobile 2: "+m2:"")+"\nGovernorate: "+dg("cg").value+"\nAddress: "+dg("ca").value.trim()}
@@ -573,7 +580,7 @@ var D={
 "Bold red-coral flush":"لمسة أحمر مرجاني جريئة","Bright, rosy pink":"وردي مشرق","Soft, buildable powder color":"لون بودر ناعم وقابل للتدريج",
 "Soft, silky setting powder":"باودر تثبيت ناعم وحريري","Pink shimmer glow":"لمعة بمبي شيمر","Pearly lilac glow":"لمعة ليلك لؤلؤية",
 "Golden bronze glow":"لمعة برونزية ذهبية","Soft champagne glow":"لمعة شامبين ناعمة","Balms your lips naturally":"يعتني بشفايفك بشكل طبيعي",
-"Glossy pink shimmer gel":"جل بمبي لامع بشيمر","Full size":"حجم كامل","Mini size":"ميني","Mini Pink Loose Powder":"لوس باودر بينك ميني","Mini Bundle":"ميني باندل","Mini lip gloss or creamy blusher":"ميني ليب جلوس أو بلاشر كريمي","Highlighter":"هايلايتر","Mini loose powder":"ميني لوس باودر"
+"Glossy pink shimmer gel":"جل بمبي لامع بشيمر","Full size":"حجم كامل","Mini size":"ميني","Mini Pink Loose Powder":"لوس باودر بينك ميني","Mini Bundle":"ميني باندل","Mini lip gloss or creamy blusher":"ميني ليب جلوس أو بلاشر كريمي","Highlighter":"هايلايتر","Mini loose powder":"ميني لوس باودر","Choose a shade":"اختاري الدرجة","Please choose a shade for every item":"من فضلك اختاري درجة لكل قطعة"
 };
 var TP={
 "# Full-size for # EGP":"{1} قطع حجم كامل بـ {2} جنيه",
