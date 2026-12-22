@@ -449,8 +449,9 @@ var BI={b6:"n220b",b1:"n220",s1:"n220",b2:"n260",b4:"set",b3:"n150",s2:"n150",b5
 var _d=draw;
 function bcard(b,tag){return '<div class="card bcard"><span class="badge">'+tag+'</span>'+(b.o?'<span class="badge dis">-'+Math.round((1-b.p/b.o)*100)+'%</span>':'')+(typeof PH!=="undefined"&&BI[b.id]?'<div class="sw photo" role="img" aria-label="'+b.n+'" style="background-image:url('+PH[BI[b.id]]+')"></div>':'')+'<h3>'+b.n+'</h3><div class="bp">'+(b.o?'<s class="old">'+b.o+'</s> ':'')+b.p+' EGP</div><small>'+b.d+'</small><button class="add" data-b="'+b.id+'">Choose your shades</button></div>'}
 draw=function(f){_d(f);var g=document.getElementById("grid");
-  if(f==="offers")g.insertAdjacentHTML("afterbegin",B.filter(function(b){return !b.w}).map(function(b){return bcard(b,"Offer")}).join(""));
-  if(f==="all")g.insertAdjacentHTML("afterbegin",B.filter(function(b){return b.w}).map(function(b){return bcard(b,"Christmas Sales")}).join("")+B.filter(function(b){return !b.w&&b.id!=="b1"&&b.id!=="b3"}).map(function(b){return bcard(b,"Offer")}).join(""))};
+  function pick(ids){return ids.map(function(i){return B.filter(function(b){return b.id===i})[0]}).filter(Boolean).map(function(b){return bcard(b,b.w?"Christmas Sales":"Offer")}).join("")}
+  if(f==="offers")g.insertAdjacentHTML("afterbegin",pick(["b6","b4","b3","b1","b2","b5"]));
+  if(f==="all")g.insertAdjacentHTML("afterbegin",pick(["b6","b4","s2","s1","b2","b5"]))};
 document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
   if(b.dataset.b)openB(b.dataset.b);
   if(b.dataset.rb!==undefined){bun.splice(+b.dataset.rb,1);render()}
